@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="build-id" content="whitegull-my5onsug-965e59af">
+<title>悬海鲸鸣 · 01 白鸥云港 · 断桥突围</title>
+<link rel="icon" href="data:,">
+<style>
+body{margin:0;background:#10364c;color:#f3fcff;font-family:"Microsoft YaHei UI",sans-serif}
+#launch{position:fixed;inset:0;display:grid;align-content:center;justify-items:center;gap:14px;background:#10364c;z-index:5}
+#launch b{font-size:clamp(24px,4vw,36px);letter-spacing:.14em}
+#launch span{font-size:16px;color:#99eee9}
+#launch small{font-size:14px}
+#stage:has(>canvas)+#launch{display:none}
+</style>
+<link rel="stylesheet" href="./assets/main-B9eC6S9e.css">
+<link rel="modulepreload" href="./assets/GLTFLoader-BFi37kOt.js">
+<link rel="modulepreload" href="./assets/main-D0nExNwH.js">
+</head>
+<body>
+<main id="stage"><div id="hud"></div></main>
+<div id="launch" role="status"><b>白鸥云港</b><span>正在载入关卡…</span><small>A / D 移动　空格跳跃　左键射击　右键排压</small></div>
+<script type="module">
+document.documentElement.dataset.build = document.querySelector('meta[name=build-id]').content
+const stage = document.querySelector('#stage'), launch = document.querySelector('#launch')
+function fail() {
+  launch.querySelector('span').textContent = '载入失败，请检查网络及 WebGL 2 支持后刷新。'
+  launch.querySelector('small').hidden = true
+}
+const observer = new MutationObserver(() => {
+  if (stage.querySelector('canvas')) {
+    launch.remove()
+    observer.disconnect()
+  } else if (!stage.querySelector('#hud')) fail()
+})
+observer.observe(stage, {childList:true})
+import('./assets/main-D0nExNwH.js').catch(fail)
+</script>
+</body>
+</html>
